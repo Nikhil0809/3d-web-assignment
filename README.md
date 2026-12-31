@@ -39,8 +39,9 @@ Site-wide interactions:
 - Plain **HTML5 + CSS3 + vanilla JavaScript** (no build step, no framework)
 - **GSAP 3.15** + **ScrollTrigger** for animation
 - **Lenis** for smooth scrolling
+- **Three.js r149** for the subtle wireframe + particle field behind the hero
 - Fonts: **Inter** (body) and **Silkscreen** (pixel display face)
-- GSAP and Lenis are vendored locally in `scripts/vendor/`, so the page also works offline once fonts are cached.
+- GSAP, Lenis and Three.js are vendored locally in `scripts/vendor/`, so the page also works offline once fonts are cached.
 
 ## Running it locally
 
@@ -76,7 +77,7 @@ assignment/
 │   ├── sections.css        # every homepage section
 │   └── responsive.css      # tablet / phone breakpoints
 ├── scripts/
-│   ├── vendor/             # gsap, ScrollTrigger, lenis (local copies)
+│   ├── vendor/             # gsap, ScrollTrigger, lenis, three (local copies)
 │   ├── main.js             # GSAP/Lenis setup, smooth anchors, back-to-top
 │   ├── preloader.js        # intro block grid
 │   ├── cursor.js           # custom cursor + labels
@@ -85,7 +86,8 @@ assignment/
 │   ├── reveal.js           # scroll reveals + word scrub
 │   ├── work.js             # project data, modal, work animations
 │   ├── testimonials.js     # feedback slider
-│   └── forms.js            # contact drawer + form validation
+│   ├── forms.js            # contact drawer + form validation
+│   └── three-scene.js      # Three.js hero wireframe + particle field
 └── assets/
     ├── images/             # project covers, avatars, magazine, tickets
     └── icons/              # logos, process diagrams, service marks
@@ -107,6 +109,11 @@ assignment/
 - **Overlays:** menu, drawer and modal each lock Lenis with `lenis.stop()` and
   release it with `lenis.start()`; a shared `nv:close-overlays` event closes
   everything when an anchor link is used.
+- **Hero 3D field:** `three-scene.js` creates a transparent Three.js scene on the
+  hero `<canvas>` — a wireframe icosahedron, two orbit rings and brand-coloured
+  particles — with gentle pointer parallax. It skips frames while the hero is
+  off-screen, uses fewer particles on phones and renders a single static frame
+  when `prefers-reduced-motion` is set.
 
 ## Accessibility & responsiveness
 
