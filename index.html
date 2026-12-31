@@ -1,0 +1,845 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <script>document.documentElement.classList.add("js");</script>
+  <noscript><style>[data-reveal]{opacity:1!important;transform:none!important}</style></noscript>
+  <title>NVRMND Studio — Custom Websites for Creative Founders</title>
+  <meta name="description" content="A frontend assessment recreation of the NVRMND Studio homepage — custom websites for creative founders who have attention but not enough bookings." />
+  <link rel="icon" type="image/svg+xml" href="assets/icons/logo-green.svg" />
+
+  <!-- Fonts: Inter stands in for SF Pro, Silkscreen for the pixel display face -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="styles/tokens.css" />
+  <link rel="stylesheet" href="styles/base.css" />
+  <link rel="stylesheet" href="styles/chrome.css" />
+  <link rel="stylesheet" href="styles/sections.css" />
+  <link rel="stylesheet" href="styles/responsive.css" />
+</head>
+
+<body>
+  <!-- blueprint column lines, fixed while scrolling -->
+  <div class="blueprint" aria-hidden="true"><span></span><span></span><span></span></div>
+
+  <!-- ============ PRELOADER ============ -->
+  <div class="preloader" id="preloader" aria-hidden="true">
+    <img class="preloader__logo" src="assets/icons/logo-white.svg" alt="" />
+    <div class="preloader__grid" id="preloaderGrid"></div>
+  </div>
+
+  <!-- ============ CUSTOM CURSOR ============ -->
+  <div class="cursor" id="cursor" aria-hidden="true">
+    <span class="cursor__dot"></span>
+    <span class="cursor__label" id="cursorLabel"></span>
+  </div>
+
+  <!-- ============ HEADER / NAV ============ -->
+  <header class="nav" id="siteNav">
+    <div class="wrap nav__inner">
+      <a class="nav__logo" href="#home" aria-label="NVRMND Studio — home">
+        <img src="assets/icons/logo-green.svg" alt="NVRMND" width="150" height="45" />
+      </a>
+
+      <div class="nav__actions">
+        <a class="nav__talk" href="#contact" data-drawer-open data-hover-anim>
+          <span data-hover-text>Let&rsquo;s talk</span>
+          <svg viewBox="0 0 32 32" width="18" height="18" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.4" d="M10 6v2h12.6L6 24.6 7.4 26 24 9.4V22h2V6z"/></svg>
+        </a>
+
+        <button class="menu-btn" id="menuBtn" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="fullMenu">
+          <span class="menu-btn__icon" aria-hidden="true">
+            <svg class="icon-plus" viewBox="0 0 24 24" width="22" height="22"><path fill="currentColor" d="M11 5h2v6h6v2h-6v6h-2v-6H5v-2h6z"/></svg>
+            <svg class="icon-close" viewBox="0 0 24 24" width="22" height="22"><path fill="currentColor" d="M6.4 5 5 6.4 10.6 12 5 17.6 6.4 19 12 13.4 17.6 19 19 17.6 13.4 12 19 6.4 17.6 5 12 10.6z"/></svg>
+          </span>
+          <span class="menu-btn__text" id="menuBtnText">Menu</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ============ FULL SCREEN MENU ============ -->
+  <nav class="menu" id="fullMenu" aria-label="Primary" aria-hidden="true">
+    <div class="wrap menu__inner">
+      <div class="menu__links-col">
+        <ul class="menu__list" id="menuList">
+          <li class="menu__item">
+            <a class="menu__link is-active" href="#home" data-menu-link>
+              <span class="menu__num">01</span>
+              <span class="menu__word pixel">Home</span>
+            </a>
+          </li>
+          <li class="menu__item">
+            <a class="menu__link" href="#about" data-menu-link>
+              <span class="menu__num">02</span>
+              <span class="menu__word pixel">About</span>
+            </a>
+          </li>
+          <li class="menu__item">
+            <a class="menu__link" href="#work" data-menu-link>
+              <span class="menu__num">03</span>
+              <span class="menu__word pixel">Work</span>
+            </a>
+          </li>
+          <li class="menu__item">
+            <a class="menu__link" href="#services" data-menu-link>
+              <span class="menu__num">04</span>
+              <span class="menu__word pixel">Services</span>
+            </a>
+          </li>
+          <li class="menu__item">
+            <a class="menu__link" href="#archives" data-menu-link>
+              <span class="menu__num">05</span>
+              <span class="menu__word pixel">Archives</span>
+            </a>
+          </li>
+        </ul>
+        <!-- moving selection corners, positioned by menu.js -->
+        <span class="menu__corners" id="menuCorners" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+      </div>
+
+      <div class="menu__side">
+        <div class="menu__block">
+          <p class="menu__label pixel">Socials</p>
+          <a class="menu__social" href="https://www.instagram.com/nvrmndstudio_/" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M12 2.2c3.2 0 3.6 0 4.9.1 1.2.1 1.8.3 2.2.4.6.2 1 .5 1.4.9.4.4.7.8.9 1.4.2.4.4 1 .4 2.2.1 1.3.1 1.7.1 4.9s0 3.6-.1 4.9c-.1 1.2-.3 1.8-.4 2.2-.2.6-.5 1-.9 1.4-.4.4-.8.7-1.4.9-.4.2-1 .4-2.2.4-1.3.1-1.7.1-4.9.1s-3.6 0-4.9-.1c-1.2-.1-1.8-.3-2.2-.4-.6-.2-1-.5-1.4-.9-.4-.4-.7-.8-.9-1.4-.2-.4-.4-1-.4-2.2C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.9c.1-1.2.3-1.8.4-2.2.2-.6.5-1 .9-1.4.4-.4.8-.7 1.4-.9.4-.2 1-.4 2.2-.4C8.4 2.2 8.8 2.2 12 2.2zm0 1.8c-3.1 0-3.5 0-4.7.1-1.1.1-1.7.2-2.1.4-.5.2-.9.4-1.2.8-.4.4-.6.7-.8 1.2-.2.4-.3 1-.4 2.1-.1 1.2-.1 1.6-.1 4.7s0 3.5.1 4.7c.1 1.1.2 1.7.4 2.1.2.5.4.9.8 1.2.4.4.7.6 1.2.8.4.2 1 .3 2.1.4 1.2.1 1.6.1 4.7.1s3.5 0 4.7-.1c1.1-.1 1.7-.2 2.1-.4.5-.2.9-.4 1.2-.8.4-.4.6-.7.8-1.2.2-.4.3-1 .4-2.1.1-1.2.1-1.6.1-4.7s0-3.5-.1-4.7c-.1-1.1-.2-1.7-.4-2.1-.2-.5-.4-.9-.8-1.2-.4-.4-.7-.6-1.2-.8-.4-.2-1-.3-2.1-.4-1.2-.1-1.6-.1-4.7-.1zm0 3.1a4.9 4.9 0 1 1 0 9.8 4.9 4.9 0 0 1 0-9.8zm0 8a3.1 3.1 0 1 0 0-6.2 3.1 3.1 0 0 0 0 6.2zm6.2-8.2a1.15 1.15 0 1 1-2.3 0 1.15 1.15 0 0 1 2.3 0z"/></svg>
+            <span>Instagram</span>
+          </a>
+          <a class="menu__social" href="https://www.linkedin.com/company/thenvm-studio" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9h4v12H3zM9 9h3.8v1.7h.1c.5-1 1.8-2 3.7-2 4 0 4.7 2.6 4.7 6V21h-4v-5.5c0-1.3 0-3-1.9-3s-2.2 1.4-2.2 2.9V21H9z"/></svg>
+            <span>LinkedIn</span>
+          </a>
+          <a class="menu__social" href="https://kanzafazal.substack.com/" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path fill="currentColor" d="M4 4h16v3H4zm0 5h16v3H4zm0 5h16v6l-8-4-8 4z"/></svg>
+            <span>Substack</span>
+          </a>
+        </div>
+
+        <div class="menu__block">
+          <p class="menu__label pixel">E-mail</p>
+          <a class="menu__email" href="mailto:kanza@nvrmndstudio.com">[ kanza@nvrmndstudio.com ]</a>
+        </div>
+
+        <form class="archive-form" id="menuNewsForm" data-form="newsletter" novalidate>
+          <p class="archive-form__title pixel">Join the archive</p>
+          <label class="field">
+            <span class="field__label">First name</span>
+            <input type="text" name="name" placeholder="First name" autocomplete="given-name" required />
+          </label>
+          <label class="field">
+            <span class="field__label">Email</span>
+            <input type="email" name="email" placeholder="mail@example.com" autocomplete="email" required />
+          </label>
+          <button class="btn btn--lime" type="submit"><span class="btn__label">Subscribe</span></button>
+          <p class="form-note" data-form-message role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ============ CONTACT DRAWER ============ -->
+  <div class="drawer" id="contactDrawer" aria-hidden="true">
+    <div class="drawer__overlay" data-drawer-close></div>
+    <aside class="drawer__panel" role="dialog" aria-modal="true" aria-labelledby="drawerTitle">
+      <div class="drawer__head">
+        <p class="drawer__kicker pixel">[ Project inquiry ]</p>
+        <button class="drawer__close" type="button" data-drawer-close aria-label="Close contact panel">
+          <span>Close</span>
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M6.4 5 5 6.4 10.6 12 5 17.6 6.4 19 12 13.4 17.6 19 19 17.6 13.4 12 19 6.4 17.6 5 12 10.6z"/></svg>
+        </button>
+      </div>
+
+      <div class="drawer__body">
+        <h2 class="drawer__title" id="drawerTitle">Tell us what you&rsquo;re building.</h2>
+        <p class="drawer__text">Share a few details and we&rsquo;ll get back within two business days with next steps.</p>
+
+        <form class="contact-form" id="contactForm" data-form="contact" novalidate>
+          <label class="field">
+            <span class="field__label">Your name</span>
+            <input type="text" name="name" placeholder="Jane Founder" required />
+          </label>
+          <label class="field">
+            <span class="field__label">Email</span>
+            <input type="email" name="email" placeholder="jane@company.com" required />
+          </label>
+          <label class="field">
+            <span class="field__label">Interested in</span>
+            <select name="package" id="packageSelect">
+              <option value="The Full Build">The Full Build — from $5555</option>
+              <option value="The Half Build">The Half Build — from $3333</option>
+              <option value="Hero Intensive">Hero Intensive — from $555</option>
+              <option value="Not sure yet">Not sure yet</option>
+            </select>
+          </label>
+          <label class="field">
+            <span class="field__label">Project details</span>
+            <textarea name="message" rows="4" placeholder="What are you building, and where is it headed?"></textarea>
+          </label>
+          <button class="btn btn--blue btn--block" type="submit">
+            <span class="btn__label">Send inquiry</span>
+            <svg viewBox="0 0 32 32" width="18" height="18" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.4" d="M10 6v2h12.6L6 24.6 7.4 26 24 9.4V22h2V6z"/></svg>
+          </button>
+          <p class="form-note" data-form-message role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </aside>
+  </div>
+
+  <!-- ============ PROJECT PREVIEW MODAL ============ -->
+  <div class="modal" id="projectModal" aria-hidden="true">
+    <div class="modal__overlay" data-modal-close></div>
+    <article class="modal__card" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button class="modal__close" type="button" data-modal-close aria-label="Close project preview">
+        <svg viewBox="0 0 24 24" width="20" height="20"><path fill="currentColor" d="M6.4 5 5 6.4 10.6 12 5 17.6 6.4 19 12 13.4 17.6 19 19 17.6 13.4 12 19 6.4 17.6 5 12 10.6z"/></svg>
+      </button>
+      <div class="modal__media"><img id="modalImage" src="" alt="" /></div>
+      <div class="modal__body">
+        <p class="modal__meta pixel" id="modalMeta"></p>
+        <h3 class="modal__title" id="modalTitle"></h3>
+        <p class="modal__desc" id="modalDesc"></p>
+        <div class="modal__tags" id="modalTags"></div>
+        <a class="btn btn--blue" id="modalLink" href="#" target="_blank" rel="noopener">
+          <span class="btn__label">View full case study</span>
+          <svg viewBox="0 0 32 32" width="18" height="18" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.4" d="M10 6v2h12.6L6 24.6 7.4 26 24 9.4V22h2V6z"/></svg>
+        </a>
+      </div>
+    </article>
+  </div>
+
+  <main>
+    <!-- ============ HERO ============ -->
+    <section class="hero" id="home">
+      <div class="wrap hero__inner">
+        <h1 class="hero__title" aria-label="Turn your traffic into booked dream clients.">
+          <span class="hero-line"><span class="hero-line__mask"><span class="hero-line__inner">Turn your</span></span></span>
+          <span class="hero-line"><span class="hero-line__mask"><span class="hero-line__inner">Traffic into</span></span></span>
+          <span class="hero-line hero-line--booked">
+            <span class="booked-stage">
+              <span class="hero-line__mask">
+                <span class="hero-line__inner">Booked</span>
+              </span>
+              <span class="frame-corners" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+            </span>
+          </span>
+          <span class="hero-line"><span class="hero-line__mask"><span class="hero-line__inner hero__thin">Dream clients.</span></span></span>
+        </h1>
+
+        <p class="hero__sub" data-reveal="up" data-delay="0.15">
+          We build custom websites for creative founders who have attention but not enough
+          bookings &mdash; turning your traffic into a brand experience that educates,
+          qualifies, and converts dream clients.
+        </p>
+
+        <div class="hero__cta" data-reveal="up" data-delay="0.25">
+          <button class="btn btn--blue" type="button" data-drawer-open data-package="The Full Build" data-magnetic>
+            <span class="btn__label">Let&rsquo;s build yours</span>
+            <svg viewBox="0 0 32 32" width="18" height="18" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.4" d="M10 6v2h12.6L6 24.6 7.4 26 24 9.4V22h2V6z"/></svg>
+          </button>
+          <a class="btn btn--square" href="#work" aria-label="Scroll to selected work" data-magnetic>
+            <svg viewBox="0 0 32 32" width="22" height="22" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.2" d="M10 6v2h12.6L6 24.6 7.4 26 24 9.4V22h2V6z"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <div class="wrap hero__bottom">
+        <div class="hero__socials">
+          <a href="https://www.instagram.com/nvrmndstudio_/" target="_blank" rel="noopener">Instagram,</a>
+          <a href="https://www.linkedin.com/company/thenvm-studio" target="_blank" rel="noopener">LinkedIn,</a>
+        </div>
+        <a class="hero__scroll" href="#about" data-scroll-to>
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.2" d="M12 4v15m0 0 6-6m-6 6-6-6"/></svg>
+          <span>Scroll down</span>
+        </a>
+        <a class="hero__email" href="mailto:kanza@nvrmndstudio.com">kanza@nvrmndstudio.com</a>
+      </div>
+    </section>
+
+    <!-- ============ ABOUT ============ -->
+    <section class="about section" id="about">
+      <div class="wrap about__grid">
+        <div class="about__aside" data-reveal="fade">
+          <span class="tag tag--blue pixel">About us</span>
+        </div>
+
+        <div class="about__main">
+          <h2 class="about__statement" data-words>
+            Most websites just sit there, but yours is about to be the talk of the town.
+            Right now? Your website might be the thing holding you back. It doesn&rsquo;t
+            position you as the premium choice. And every dream client who lands on it&hellip;
+            just walks away.
+          </h2>
+
+          <div class="about__more" data-reveal="up">
+            <span class="about__rule"></span>
+            <a class="text-link" href="#work" data-scroll-to data-hover-anim>
+              <span data-hover-text>More about us</span>
+              <svg viewBox="0 0 32 32" width="18" height="18" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.4" d="M10 6v2h12.6L6 24.6 7.4 26 24 9.4V22h2V6z"/></svg>
+            </a>
+          </div>
+
+          <div class="about__note" data-reveal="up">
+            <img class="about__finger" src="assets/icons/finger-point.svg" alt="" width="56" height="56" loading="lazy" />
+            <p>
+              At <a class="inline-brand" href="#home" data-scroll-to>NVRMND</a>, we build the website that captures the full weight of
+              what you&rsquo;ve built and tells your full story. We start by mapping your business
+              goals, figuring out the flow, then building the strategy and systems that make it happen.
+            </p>
+          </div>
+          <p class="about__punch" data-reveal="up">Then we make it look fire!!</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ WORK / PROJECTS ============ -->
+    <section class="work section" id="work">
+      <div class="wrap">
+        <header class="section-head work__head" data-reveal="up">
+          <span class="tag tag--blue pixel">Our work</span>
+          <h2 class="section-title">Work that <em>works</em></h2>
+        </header>
+
+        <div class="work__list" id="workList">
+
+          <article class="work-item" data-project="under-her-empire" data-cursor="View case">
+            <a class="work-item__media" href="#" data-project-open data-id="under-her-empire" aria-label="Preview Under Her Empire">
+              <img class="parallax-media" src="assets/images/work-under-her-empire.jpg" alt="Under Her Empire — column banners on a neoclassical facade" loading="lazy" />
+              <span class="work-item__zoom" aria-hidden="true">
+                <svg viewBox="0 0 32 32" width="22" height="22"><path fill="none" stroke="currentColor" stroke-width="2.2" d="M10 6v2h12.6L6 24.6 7.4 26 24 9.4V22h2V6z"/></svg>
+              </span>
+            </a>
+            <div class="work-item__upper">
+              <h3 class="work-item__title line-animate">Under Her Empire</h3>
+            </div>
+            <div class="work-item__lower">
+              <p class="work-item__desc line-animate">A production house that works from inside the culture.</p>
+              <div class="work-item__brand">
+                <img src="assets/images/work-under-her-empire.jpg" alt="" class="work-item__thumb" loading="lazy" />
+                <div>
+                  <p class="work-item__name">Under Her Empire</p>
+                  <p class="work-item__date">Brand &amp; Web Experience</p>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="work-item" data-project="clearing-the-fog" data-cursor="View case">
+            <a class="work-item__media" href="#" data-project-open data-id="clearing-the-fog" aria-label="Preview Clearing The Fog Therapy">
+              <img class="parallax-media" src="assets/images/work-clearing-the-fog.png" alt="Clearing The Fog Therapy website on a laptop mockup" loading="lazy" />
+              <span class="work-item__zoom" aria-hidden="true">
+                <svg viewBox="0 0 32 32" width="22" height="22"><path fill="none" stroke="currentColor" stroke-width="2.2" d="M10 6v2h12.6L6 24.6 7.4 26 24 9.4V22h2V6z"/></svg>
+              </span>
+            </a>
+            <div class="work-item__upper">
+              <h3 class="work-item__title line-animate">Clearing The Fog Therapy</h3>
+            </div>
+            <div class="work-item__lower">
+              <p class="work-item__desc line-animate">Therapy that feels like stepping into her world, not a clinic.</p>
+              <div class="work-item__brand">
+                <img src="assets/images/work-clearing-the-fog.png" alt="" class="work-item__thumb" loading="lazy" />
+                <div>
+                  <p class="work-item__name">Clearing The Fog Therapy</p>
+                  <p class="work-item__date">Brand &amp; Website</p>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="work-item" data-project="intellete" data-cursor="View case">
+            <a class="work-item__media" href="#" data-project-open data-id="intellete" aria-label="Preview Intellete">
+              <img class="parallax-media" src="assets/images/work-intellete.avif" alt="Intellete — study abroad platform website showcase" loading="lazy" />
+              <span class="work-item__zoom" aria-hidden="true">
+                <svg viewBox="0 0 32 32" width="22" height="22"><path fill="none" stroke="currentColor" stroke-width="2.2" d="M10 6v2h12.6L6 24.6 7.4 26 24 9.4V22h2V6z"/></svg>
+              </span>
+            </a>
+            <div class="work-item__upper">
+              <h3 class="work-item__title line-animate">Intellete</h3>
+            </div>
+            <div class="work-item__lower">
+              <p class="work-item__desc line-animate">Intellete helps students navigate their journey to higher education in Europe &mdash; from program discovery to settling into a new country.</p>
+              <div class="work-item__brand">
+                <img src="assets/images/work-intellete.avif" alt="" class="work-item__thumb" loading="lazy" />
+                <div>
+                  <p class="work-item__name">Intellete</p>
+                  <p class="work-item__date">August 25, 2024</p>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="work-item" data-project="words-hurt" data-cursor="View case">
+            <a class="work-item__media" href="#" data-project-open data-id="words-hurt" aria-label="Preview Words-Hurt">
+              <img class="parallax-media" src="assets/images/work-words-hurt.avif" alt="Words-Hurt copywriting brand website mockup" loading="lazy" />
+              <span class="work-item__zoom" aria-hidden="true">
+                <svg viewBox="0 0 32 32" width="22" height="22"><path fill="none" stroke="currentColor" stroke-width="2.2" d="M10 6v2h12.6L6 24.6 7.4 26 24 9.4V22h2V6z"/></svg>
+              </span>
+            </a>
+            <div class="work-item__upper">
+              <h3 class="work-item__title line-animate">Words-Hurt</h3>
+            </div>
+            <div class="work-item__lower">
+              <p class="work-item__desc line-animate">An ex-theatre director turned copywriter built a brand for the underdogs &mdash; but without a website, all that fire was trapped.</p>
+              <div class="work-item__brand">
+                <img src="assets/images/work-words-hurt.avif" alt="" class="work-item__thumb" loading="lazy" />
+                <div>
+                  <p class="work-item__name">Words-Hurt</p>
+                  <p class="work-item__date">October 10, 2025</p>
+                </div>
+              </div>
+            </div>
+          </article>
+
+          <article class="work-item" data-project="alfi-creative" data-cursor="View case">
+            <a class="work-item__media" href="#" data-project-open data-id="alfi-creative" aria-label="Preview Alfi Creative Studio">
+              <img class="parallax-media" src="assets/images/work-alfi.avif" alt="Alfi Creative Studio editorial website design" loading="lazy" />
+              <span class="work-item__zoom" aria-hidden="true">
+                <svg viewBox="0 0 32 32" width="22" height="22"><path fill="none" stroke="currentColor" stroke-width="2.2" d="M10 6v2h12.6L6 24.6 7.4 26 24 9.4V22h2V6z"/></svg>
+              </span>
+            </a>
+            <div class="work-item__upper">
+              <h3 class="work-item__title line-animate">Alfi Creative Studio</h3>
+            </div>
+            <div class="work-item__lower">
+              <p class="work-item__desc line-animate">Alannah&rsquo;s work is elevated &amp; editorial. Her website was&hellip; there. Not telling the full story of what the studio had become.</p>
+              <div class="work-item__brand">
+                <img src="assets/images/work-alfi.avif" alt="" class="work-item__thumb" loading="lazy" />
+                <div>
+                  <p class="work-item__name">Alfi Creative Studio</p>
+                  <p class="work-item__date">August 20, 2024</p>
+                </div>
+              </div>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ PROCESS ============ -->
+    <section class="process section" id="process">
+      <div class="wrap">
+        <header class="process__head">
+          <div data-reveal="up">
+            <span class="tag tag--blue pixel">Process</span>
+            <h2 class="section-title">How it works</h2>
+            <p class="process__lead">Here&rsquo;s how we build websites that actually work:</p>
+          </div>
+          <a class="text-link process__more" href="#services" data-scroll-to data-hover-anim data-reveal="fade">
+            <span data-hover-text>Learn more</span>
+            <svg viewBox="0 0 32 32" width="18" height="18" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.4" d="M10 6v2h12.6L6 24.6 7.4 26 24 9.4V22h2V6z"/></svg>
+          </a>
+        </header>
+
+        <ol class="process__list">
+          <li class="process-step" data-reveal="up">
+            <div class="process-step__title">
+              <span class="process-step__num pixel">01</span>
+              <h3 class="pixel process-step__word">Map</h3>
+              <p class="process-step__sub">Strategy // Structure</p>
+            </div>
+            <div class="process-step__art">
+              <img class="parallax-media" src="assets/icons/process-map.svg" alt="" loading="lazy" />
+            </div>
+            <p class="process-step__desc">We start by understanding your goals, your positioning, and what actually makes your brand valuable. This is where we figure out the story you&rsquo;re telling, who needs to hear it, and how to guide them from curious to ready to book.</p>
+          </li>
+
+          <li class="process-step" data-reveal="up">
+            <div class="process-step__title">
+              <span class="process-step__num pixel">02</span>
+              <h3 class="pixel process-step__word">Make</h3>
+              <p class="process-step__sub">Design // Experience</p>
+            </div>
+            <div class="process-step__art">
+              <img class="parallax-media" src="assets/icons/process-make.svg" alt="" loading="lazy" />
+            </div>
+            <p class="process-step__desc">Your brand gets translated into a visual journey that feels intentional. Every click, scroll, and CTA has a purpose. We&rsquo;re building the experience that takes your leads from &ldquo;this looks interesting&rdquo; to &ldquo;I need to work with them.&rdquo;</p>
+          </li>
+
+          <li class="process-step" data-reveal="up">
+            <div class="process-step__title">
+              <span class="process-step__num pixel">03</span>
+              <h3 class="pixel process-step__word">Move</h3>
+              <p class="process-step__sub">Develop // Automate</p>
+            </div>
+            <div class="process-step__art">
+              <img class="parallax-media" src="assets/icons/process-move.svg" alt="" loading="lazy" />
+            </div>
+            <p class="process-step__desc">We build it fast, clean, and scalable. Then we plug in the tools, automate, and set up your systems. Your website becomes something that works for you &mdash; educating leads, filtering noise, and delivering qualified clients ready to book.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ============ SERVICES ============ -->
+    <section class="services section" id="services">
+      <div class="wrap">
+        <header class="services__head" data-reveal="up">
+          <span class="tag tag--blue pixel">Our services</span>
+          <h2 class="section-title services__title">Three options.<br />One goal.</h2>
+        </header>
+
+        <div class="services__list">
+
+          <article class="service-row" data-reveal="up" data-cursor="Choose">
+            <div class="service-row__main">
+              <div class="service-row__heading">
+                <span class="service-row__index pixel">01</span>
+                <h3 class="service-row__name">The Full Build</h3>
+              </div>
+              <p class="service-row__duration">
+                <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zm0-13v4l3 2"/></svg>
+                4&ndash;6 Weeks
+              </p>
+              <div class="service-row__line" aria-hidden="true"></div>
+              <div class="service-row__action">
+                <button class="btn btn--blue service-row__btn" type="button" data-drawer-open data-package="The Full Build" data-magnetic>
+                  <span class="btn__label">Starts from $5555</span>
+                </button>
+                <span class="service-row__arrow" aria-hidden="true">
+                  <svg viewBox="0 0 32 32" width="22" height="22"><path fill="none" stroke="currentColor" stroke-width="2.2" d="M10 6v2h12.6L6 24.6 7.4 26 24 9.4V22h2V6z"/></svg>
+                </span>
+              </div>
+            </div>
+            <div class="service-row__detail">
+              <p class="service-row__desc">Multi-page custom build with strategic structure. Your complete brand experience &mdash; portfolio, process, services, and story &mdash; all connected to convert traffic into qualified leads.</p>
+              <ul class="service-row__tags">
+                <li>Consultancy</li>
+                <li>Established Agency</li>
+                <li>Service-Based Business</li>
+                <li>Multi-Disciplinary Creative</li>
+              </ul>
+            </div>
+            <img class="service-row__icon" src="assets/icons/service-full.svg" alt="" loading="lazy" />
+          </article>
+
+          <article class="service-row" data-reveal="up" data-cursor="Choose">
+            <div class="service-row__main">
+              <div class="service-row__heading">
+                <span class="service-row__index pixel">02</span>
+                <h3 class="service-row__name">The Half Build</h3>
+              </div>
+              <p class="service-row__duration">
+                <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zm0-13v4l3 2"/></svg>
+                3&ndash;5 Weeks
+              </p>
+              <div class="service-row__line" aria-hidden="true"></div>
+              <div class="service-row__action">
+                <button class="btn btn--blue service-row__btn" type="button" data-drawer-open data-package="The Half Build" data-magnetic>
+                  <span class="btn__label">Get for $3333</span>
+                </button>
+                <span class="service-row__arrow" aria-hidden="true">
+                  <svg viewBox="0 0 32 32" width="22" height="22"><path fill="none" stroke="currentColor" stroke-width="2.2" d="M10 6v2h12.6L6 24.6 7.4 26 24 9.4V22h2V6z"/></svg>
+                </span>
+              </div>
+            </div>
+            <div class="service-row__detail">
+              <p class="service-row__desc">Everything in the Full Build, plus the tools and automations that keep it working for you. CRM integration, email sequences, client onboarding flows, and ongoing support as you scale.</p>
+              <ul class="service-row__tags">
+                <li>Scaling Agencies</li>
+                <li>Automated Systems</li>
+                <li>High-Volume Studios</li>
+                <li>Productized Services</li>
+              </ul>
+            </div>
+            <img class="service-row__icon" src="assets/icons/service-half.svg" alt="" loading="lazy" />
+          </article>
+
+          <article class="service-row" data-reveal="up" data-cursor="Choose">
+            <div class="service-row__main">
+              <div class="service-row__heading">
+                <span class="service-row__index pixel">03</span>
+                <h3 class="service-row__name">Hero Intensive Offer</h3>
+              </div>
+              <p class="service-row__duration">
+                <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="1.8" d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18zm0-13v4l3 2"/></svg>
+                2&ndash;3 Weeks
+              </p>
+              <div class="service-row__line" aria-hidden="true"></div>
+              <div class="service-row__action">
+                <button class="btn btn--blue service-row__btn" type="button" data-drawer-open data-package="Hero Intensive" data-magnetic>
+                  <span class="btn__label">Get for $555</span>
+                </button>
+                <span class="service-row__arrow" aria-hidden="true">
+                  <svg viewBox="0 0 32 32" width="22" height="22"><path fill="none" stroke="currentColor" stroke-width="2.2" d="M10 6v2h12.6L6 24.6 7.4 26 24 9.4V22h2V6z"/></svg>
+                </span>
+              </div>
+            </div>
+            <div class="service-row__detail">
+              <p class="service-row__desc">A streamlined single-page site that tells your complete story, showcases your best work, and guides visitors straight to booking. Perfect for focused offers or launching fast.</p>
+              <ul class="service-row__tags">
+                <li>Sales Page</li>
+                <li>Personal Brand</li>
+                <li>Product Launch</li>
+                <li>Event Landing Page</li>
+              </ul>
+            </div>
+            <img class="service-row__icon" src="assets/icons/service-one.svg" alt="" loading="lazy" />
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ TESTIMONIALS ============ -->
+    <section class="testimonials section" id="testimonials">
+      <div class="wrap">
+        <div class="t-slider" id="testimonialSlider">
+
+          <div class="t-slider__media" data-reveal="left">
+            <div class="t-slide-media is-active" data-slide-media="0">
+              <img src="assets/images/feedback-intellete.avif" alt="Intellete website on a tablet" loading="lazy" />
+            </div>
+            <div class="t-slide-media" data-slide-media="1">
+              <img src="assets/images/feedback-alfi.avif" alt="Alfi Creative Studio website on an iPad" loading="lazy" />
+            </div>
+            <div class="t-slide-media" data-slide-media="2">
+              <img src="assets/images/feedback-words.avif" alt="Words-Hurt brand imagery" loading="lazy" />
+            </div>
+            <a class="t-slider__case" href="https://www.nvrmndstudio.com/work/intellete" target="_blank" rel="noopener" aria-label="Open case study">
+              <svg viewBox="0 0 32 32" width="20" height="20"><path fill="none" stroke="currentColor" stroke-width="2.2" d="M10 6v2h12.6L6 24.6 7.4 26 24 9.4V22h2V6z"/></svg>
+            </a>
+          </div>
+
+          <div class="t-slider__body" data-reveal="right">
+            <div class="t-slider__topbar">
+              <span class="tag tag--blue pixel">Feedback</span>
+              <div class="t-slider__nav">
+                <button class="t-arrow" id="tPrev" type="button" aria-label="Previous testimonial">
+                  <svg viewBox="0 0 24 24" width="22" height="22"><path fill="none" stroke="currentColor" stroke-width="2" d="M20 12H5m6-7-7 7 7 7"/></svg>
+                </button>
+                <button class="t-arrow" id="tNext" type="button" aria-label="Next testimonial">
+                  <svg viewBox="0 0 24 24" width="22" height="22"><path fill="none" stroke="currentColor" stroke-width="2" d="M4 12h15m-6-7 7 7-7 7"/></svg>
+                </button>
+              </div>
+            </div>
+
+            <div class="t-slides">
+              <blockquote class="t-slide is-active" data-slide="0">
+                <p class="t-slide__quote">&ldquo;We originally built our website on Squarespace in a day &mdash; just something to get us started, but it didn&rsquo;t tell our story or showcase our offerings. When we brought in Kanza to redesign it, the experience was fantastic. She was patient, intuitive, and always willing to go the extra mile. Since relaunch, we&rsquo;ve had so many compliments on how clean, professional and engaging the site looks.&rdquo;</p>
+                <footer class="t-slide__author">
+                  <img src="assets/images/avatar-ahsan.avif" alt="" class="t-slide__avatar" loading="lazy" />
+                  <div>
+                    <cite>Ahsan Arshad</cite>
+                    <span>Co-founder, Intellete</span>
+                  </div>
+                </footer>
+              </blockquote>
+
+              <blockquote class="t-slide" data-slide="1">
+                <p class="t-slide__quote">&ldquo;I loved their whole process from start to end, and how timely everything was. The creativity in keeping my brand intact throughout the site was perfect! I love how the final website turned out. She understood the brand from the start and it really was a dream to work with her. I would 100% work with them again.&rdquo;</p>
+                <footer class="t-slide__author">
+                  <img src="assets/images/avatar-alannah.avif" alt="" class="t-slide__avatar" loading="lazy" />
+                  <div>
+                    <cite>Alannah Finnigan</cite>
+                    <span>Founder, Alfi Creative Studio</span>
+                  </div>
+                </footer>
+              </blockquote>
+
+              <blockquote class="t-slide" data-slide="2">
+                <p class="t-slide__quote">&ldquo;I&rsquo;m very protective over my material and, due to the nature of my brand, a lot of people don&rsquo;t &lsquo;get it&rsquo;. I needed a team that got exactly what I was trying to say and create. Kanza asked the right questions straight off the bat and translated my crazy ideas into real, tangible website things that WORK! Don&rsquo;t think twice before booking!&rdquo;</p>
+                <footer class="t-slide__author">
+                  <img src="assets/images/avatar-kalyl.avif" alt="" class="t-slide__avatar" loading="lazy" />
+                  <div>
+                    <cite>Kalyl Kadri</cite>
+                    <span>Founder, Words-Hurt</span>
+                  </div>
+                </footer>
+              </blockquote>
+            </div>
+
+            <div class="t-dots" id="tDots" role="tablist" aria-label="Choose testimonial"></div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ HERO OFFER / CLARITY ============ -->
+    <section class="offer section" id="offer">
+      <div class="wrap offer__grid">
+        <div class="offer__tickets" data-reveal="left">
+          <img class="offer__ticket offer__ticket--back parallax-media" src="assets/images/ticket-back.png" alt="" loading="lazy" />
+          <img class="offer__ticket offer__ticket--front parallax-media" src="assets/images/ticket-front.png" alt="Hero offer intensive ticket" loading="lazy" />
+        </div>
+        <div class="offer__content" data-reveal="right">
+          <span class="tag tag--blue pixel">Hero offer intensive</span>
+          <h2 class="section-title offer__title">Make your best work easy to buy.</h2>
+          <p class="offer__text">Your hero offer is already hiding in your list of services. In 10 days, we dig it out and package it up, so your dream client knows it&rsquo;s made for them.</p>
+          <button class="btn btn--blue" type="button" data-drawer-open data-package="Hero Intensive" data-magnetic>
+            <span class="btn__label">Find my hero offer</span>
+            <svg viewBox="0 0 32 32" width="18" height="18" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.4" d="M10 6v2h12.6L6 24.6 7.4 26 24 9.4V22h2V6z"/></svg>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ ARCHIVES ============ -->
+    <section class="archives section" id="archives">
+      <div class="wrap">
+        <header class="archives__head" data-reveal="up">
+          <h2 class="archives__title">Archives</h2>
+          <span class="archives__count pixel" id="archivesCount">(9)</span>
+        </header>
+
+        <div class="archives__group" data-reveal="up">
+          <p class="archives__group-name">Studio</p>
+          <div class="archives__rows">
+            <a class="archive-row" href="https://www.nvrmndstudio.com/archives/how-to-build-a-portfolio-website" target="_blank" rel="noopener">
+              <span class="archive-row__title">How to build a portfolio website the right way</span>
+              <span class="archive-row__arrow" aria-hidden="true"><svg viewBox="0 0 32 32" width="20" height="20"><path fill="none" stroke="currentColor" stroke-width="2.2" d="M10 6v2h12.6L6 24.6 7.4 26 24 9.4V22h2V6z"/></svg></span>
+            </a>
+            <a class="archive-row" href="https://www.nvrmndstudio.com/archives/how-we-build-websites" target="_blank" rel="noopener">
+              <span class="archive-row__title">How we build websites: MAP, MAKE, MOVE</span>
+              <span class="archive-row__arrow" aria-hidden="true"><svg viewBox="0 0 32 32" width="20" height="20"><path fill="none" stroke="currentColor" stroke-width="2.2" d="M10 6v2h12.6L6 24.6 7.4 26 24 9.4V22h2V6z"/></svg></span>
+            </a>
+            <a class="archive-row" href="https://www.nvrmndstudio.com/archives/you-are-the-girl-that-made-the-lumon-site" target="_blank" rel="noopener">
+              <span class="archive-row__title">You are the girl that made the Lumon site? yes, yes i am.</span>
+              <span class="archive-row__arrow" aria-hidden="true"><svg viewBox="0 0 32 32" width="20" height="20"><path fill="none" stroke="currentColor" stroke-width="2.2" d="M10 6v2h12.6L6 24.6 7.4 26 24 9.4V22h2V6z"/></svg></span>
+            </a>
+            <a class="archive-row" href="https://www.nvrmndstudio.com/archives/discovery-call-isnt-a-sales-pitch" target="_blank" rel="noopener">
+              <span class="archive-row__title">Discovery call isn&rsquo;t a sales pitch</span>
+              <span class="archive-row__arrow" aria-hidden="true"><svg viewBox="0 0 32 32" width="20" height="20"><path fill="none" stroke="currentColor" stroke-width="2.2" d="M10 6v2h12.6L6 24.6 7.4 26 24 9.4V22h2V6z"/></svg></span>
+            </a>
+          </div>
+        </div>
+
+        <div class="archives__group" data-reveal="up">
+          <p class="archives__group-name">Systems</p>
+          <div class="archives__rows">
+            <a class="archive-row" href="https://www.nvrmndstudio.com/archives/your-dream-client-cant-feel-a-lukewarm-brand" target="_blank" rel="noopener">
+              <span class="archive-row__title">Your dream client can&rsquo;t feel a lukewarm brand.</span>
+              <span class="archive-row__arrow" aria-hidden="true"><svg viewBox="0 0 32 32" width="20" height="20"><path fill="none" stroke="currentColor" stroke-width="2.2" d="M10 6v2h12.6L6 24.6 7.4 26 24 9.4V22h2V6z"/></svg></span>
+            </a>
+            <a class="archive-row" href="https://www.nvrmndstudio.com/archives/remove-fluffy-from-your-words" target="_blank" rel="noopener">
+              <span class="archive-row__title">Remove &ldquo;fluffy&rdquo; from your words</span>
+              <span class="archive-row__arrow" aria-hidden="true"><svg viewBox="0 0 32 32" width="20" height="20"><path fill="none" stroke="currentColor" stroke-width="2.2" d="M10 6v2h12.6L6 24.6 7.4 26 24 9.4V22h2V6z"/></svg></span>
+            </a>
+            <a class="archive-row" href="https://www.nvrmndstudio.com/archives/the-truth-about-website-strategy-and-why-your-company-needs-one" target="_blank" rel="noopener">
+              <span class="archive-row__title">The truth about website strategy, and why your company needs one</span>
+              <span class="archive-row__arrow" aria-hidden="true"><svg viewBox="0 0 32 32" width="20" height="20"><path fill="none" stroke="currentColor" stroke-width="2.2" d="M10 6v2h12.6L6 24.6 7.4 26 24 9.4V22h2V6z"/></svg></span>
+            </a>
+            <a class="archive-row" href="https://www.nvrmndstudio.com/archives/you-havent-designed-your-entry-point" target="_blank" rel="noopener">
+              <span class="archive-row__title">You haven&rsquo;t designed your entry point. You&rsquo;ve just left the door unlocked.</span>
+              <span class="archive-row__arrow" aria-hidden="true"><svg viewBox="0 0 32 32" width="20" height="20"><path fill="none" stroke="currentColor" stroke-width="2.2" d="M10 6v2h12.6L6 24.6 7.4 26 24 9.4V22h2V6z"/></svg></span>
+            </a>
+            <a class="archive-row" href="https://www.nvrmndstudio.com/archives/a-translator-needs-a-source-text" target="_blank" rel="noopener">
+              <span class="archive-row__title">A Translator Needs A Source Text</span>
+              <span class="archive-row__arrow" aria-hidden="true"><svg viewBox="0 0 32 32" width="20" height="20"><path fill="none" stroke="currentColor" stroke-width="2.2" d="M10 6v2h12.6L6 24.6 7.4 26 24 9.4V22h2V6z"/></svg></span>
+            </a>
+          </div>
+        </div>
+
+        <div class="archives__footer" data-reveal="up">
+          <a class="text-link" href="https://kanzafazal.substack.com/" target="_blank" rel="noopener" data-hover-anim>
+            <span data-hover-text>View more</span>
+            <svg viewBox="0 0 32 32" width="18" height="18" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.4" d="M10 6v2h12.6L6 24.6 7.4 26 24 9.4V22h2V6z"/></svg>
+          </a>
+          <a class="btn btn--blue" href="https://www.nvrmndstudio.com/archives" target="_blank" rel="noopener" data-magnetic>
+            <span class="btn__label">Visit our archives</span>
+            <svg viewBox="0 0 32 32" width="18" height="18" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.4" d="M10 6v2h12.6L6 24.6 7.4 26 24 9.4V22h2V6z"/></svg>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ MAGAZINE / NEWSLETTER ============ -->
+    <section class="magazine section" id="newsletter">
+      <div class="wrap magazine__grid">
+        <div class="magazine__cover" data-reveal="left">
+          <img class="parallax-media" src="assets/images/magazine.avif" alt="The 404 Archives — a lost and found magazine by NVRMND Studio" loading="lazy" />
+        </div>
+        <div class="magazine__content" data-reveal="right">
+          <span class="tag tag--lime pixel">Newsletter</span>
+          <h2 class="magazine__title">The 404 Archives</h2>
+          <p class="magazine__text">This is for founders building their whole online presence, not just a website. Every edition gives you a collection of inspiration, a first look at what&rsquo;s launching (and sometimes a surprise), and our favourite client stories straight from the studio.</p>
+          <ul class="magazine__list">
+            <li><strong>Website Archive</strong> &mdash; one site we can&rsquo;t stop thinking about currently.</li>
+            <li><strong>Mission Control</strong> &mdash; the command center for what we&rsquo;re building, for you.</li>
+            <li><strong>Studio Sneak Peek</strong> &mdash; client projects, their unique stories, and the final launch.</li>
+          </ul>
+
+          <form class="archive-form archive-form--on-dark" id="archiveForm" data-form="newsletter" novalidate>
+            <label class="field">
+              <span class="field__label">First name</span>
+              <input type="text" name="name" placeholder="First name" autocomplete="given-name" required />
+            </label>
+            <label class="field">
+              <span class="field__label">Email</span>
+              <input type="email" name="email" placeholder="mail@example.com" autocomplete="email" required />
+            </label>
+            <button class="btn btn--lime" type="submit"><span class="btn__label">Join the archive</span></button>
+            <p class="form-note" data-form-message role="status" aria-live="polite"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ============ FOOTER ============ -->
+  <footer class="footer">
+    <div class="wrap">
+      <a class="footer__brand" href="#home" data-scroll-to aria-label="Back to top">
+        <img src="assets/icons/logo-black.svg" alt="NVRMND Studio" />
+      </a>
+
+      <div class="footer__grid">
+        <nav class="footer__col" aria-label="Footer">
+          <p class="footer__heading pixel">Quick links</p>
+          <a href="#home" data-scroll-to>Home</a>
+          <a href="#about" data-scroll-to>About</a>
+          <a href="#work" data-scroll-to>Work</a>
+          <a href="#services" data-scroll-to>Services</a>
+          <a href="#archives" data-scroll-to>Archives</a>
+        </nav>
+        <div class="footer__col">
+          <p class="footer__heading pixel">Socials</p>
+          <a href="https://www.instagram.com/nvrmndstudio_/" target="_blank" rel="noopener">Instagram</a>
+          <a href="https://www.linkedin.com/company/thenvm-studio" target="_blank" rel="noopener">LinkedIn</a>
+          <a href="https://kanzafazal.substack.com/" target="_blank" rel="noopener">Substack</a>
+        </div>
+        <div class="footer__col">
+          <p class="footer__heading pixel">E-mail</p>
+          <a href="mailto:kanza@nvrmndstudio.com">[ kanza@nvrmndstudio.com ]</a>
+        </div>
+        <div class="footer__col footer__col--cta">
+          <p class="footer__heading pixel">Ready when you are</p>
+          <button class="btn btn--blue" type="button" data-drawer-open data-magnetic>
+            <span class="btn__label">Let&rsquo;s talk</span>
+            <svg viewBox="0 0 32 32" width="18" height="18" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.4" d="M10 6v2h12.6L6 24.6 7.4 26 24 9.4V22h2V6z"/></svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="footer__bottom">
+        <p>&copy; <span id="year">2026</span> NVRMND Studio. Recreation for learning purposes.</p>
+        <div class="footer__legal">
+          <a href="https://www.nvrmndstudio.com/terms-and-conditions" target="_blank" rel="noopener">Terms &amp; Conditions</a>
+          <a href="https://www.nvrmndstudio.com/privacy-policy" target="_blank" rel="noopener">Privacy Policy</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <button class="to-top" id="toTop" type="button" aria-label="Back to top">
+    <svg viewBox="0 0 24 24" width="20" height="20"><path fill="none" stroke="currentColor" stroke-width="2.2" d="M12 20V5m-7 7 7-7 7 7"/></svg>
+  </button>
+
+  <!-- ============ SCRIPTS ============ -->
+  <script src="scripts/vendor/gsap.min.js"></script>
+  <script src="scripts/vendor/ScrollTrigger.min.js"></script>
+  <script src="scripts/vendor/lenis.min.js"></script>
+
+  <script src="scripts/main.js"></script>
+  <script src="scripts/preloader.js"></script>
+  <script src="scripts/cursor.js"></script>
+  <script src="scripts/menu.js"></script>
+  <script src="scripts/text-effects.js"></script>
+  <script src="scripts/reveal.js"></script>
+  <script src="scripts/work.js"></script>
+  <script src="scripts/testimonials.js"></script>
+  <script src="scripts/forms.js"></script>
+</body>
+</html>

@@ -1,0 +1,54 @@
+/* ============================================================
+   Design tokens — colors, type, spacing and motion values
+   pulled from the live site's computed styles + CSS variables
+   ============================================================ */
+
+:root {
+  /* palette */
+  --c-bg: #d9d9d9;
+  --c-bg-soft: #e2e2e2;
+  --c-surface: #ffffff;
+  --c-ink: #222222;
+  --c-ink-soft: #3d3d3d;
+  --c-blue: #033fed;
+  --c-blue-bright: #1f52ff;
+  --c-blue-deep: #022fb4;
+  --c-blue-pale: #9db6f8;
+  --c-lime: #befd66;
+  --c-line: #bbbdc1;
+  --c-line-soft: rgba(34, 34, 34, 0.14);
+  --c-dim: #727272;
+  --c-dark: #161616;
+  --c-dark-2: #1f1f1f;
+  --c-white: #ffffff;
+
+  /* typography */
+  --font-sans: "Inter", "SF Pro Display", -apple-system, BlinkMacSystemFont,
+    "Segoe UI", Arial, sans-serif;
+  --font-pixel: "Silkscreen", "Offbittrial", "Courier New", monospace;
+
+  /* layout */
+  --pad-x: clamp(20px, 4vw, 64px);
+  --nav-h: 72px;
+  --max-w: 1680px;
+  --radius: 6px;
+  --radius-lg: 14px;
+
+  /* motion */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --ease-snap: cubic-bezier(0.85, 0, 0.15, 1);
+  --dur-fast: 0.25s;
+  --dur: 0.5s;
+  --dur-slow: 0.9s;
+
+  /* layers */
+  --z-blueprint: 0;
+  --z-content: 1;
+  --z-nav: 100;
+  --z-menu: 90;
+  --z-drawer: 200;
+  --z-modal: 300;
+  --z-cursor: 400;
+  --z-preloader: 500;
+}

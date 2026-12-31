@@ -1,0 +1,451 @@
+/* ============================================================
+   Base — reset, typography, layout primitives, buttons, forms
+   ============================================================ */
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  scroll-behavior: auto; /* Lenis owns smooth scrolling */
+  /* keep off-screen reveal transforms from creating horizontal scroll */
+  overflow-x: hidden;
+  overflow-x: clip;
+}
+
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-stopped {
+  overflow: hidden;
+}
+
+body {
+  font-family: var(--font-sans);
+  background: var(--c-bg);
+  color: var(--c-ink);
+  font-size: 17px;
+  line-height: 1.55;
+  font-weight: 400;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overflow-x: hidden;
+  overflow-x: clip;
+  width: 100%;
+}
+
+/* custom cursor takes over only on precise pointers, enabled by JS */
+body.cursor-on,
+body.cursor-on a,
+body.cursor-on button,
+body.cursor-on input,
+body.cursor-on textarea,
+body.cursor-on select,
+body.cursor-on label {
+  cursor: none;
+}
+
+img,
+svg,
+video {
+  display: block;
+  max-width: 100%;
+}
+
+img {
+  height: auto;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  background: none;
+  border: 0;
+}
+
+ul,
+ol {
+  list-style: none;
+}
+
+::selection {
+  background: var(--c-blue);
+  color: var(--c-lime);
+}
+
+:focus-visible {
+  outline: 2px solid var(--c-blue);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+/* ---------- layout helpers ---------- */
+
+.wrap {
+  width: 100%;
+  max-width: var(--max-w);
+  margin-inline: auto;
+  padding-inline: var(--pad-x);
+}
+
+.section {
+  padding-block: clamp(72px, 9vw, 150px);
+  position: relative;
+  /* contain GSAP reveal transforms so they never cause horizontal overflow */
+  overflow: clip;
+}
+
+.pixel {
+  font-family: var(--font-pixel);
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.section-title {
+  font-size: clamp(2.4rem, 5.4vw, 5.2rem);
+  line-height: 0.98;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  text-transform: uppercase;
+}
+
+.section-title em {
+  font-style: normal;
+  font-weight: 300;
+  text-transform: none;
+}
+
+/* blueprint column lines */
+.blueprint {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-blueprint);
+  pointer-events: none;
+}
+
+.blueprint span {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 0;
+  border-left: 1px dashed rgba(34, 34, 34, 0.13);
+}
+
+.blueprint span:nth-child(1) { left: 25%; }
+.blueprint span:nth-child(2) { left: 50%; }
+.blueprint span:nth-child(3) { left: 75%; }
+
+/* ---------- tags ---------- */
+
+.tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5em;
+  padding: 0.62em 1.1em;
+  font-family: var(--font-pixel);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.tag--blue {
+  background: var(--c-blue);
+  color: var(--c-white);
+}
+
+.tag--lime {
+  background: var(--c-lime);
+  color: var(--c-blue-deep);
+}
+
+/* ---------- buttons ---------- */
+
+.btn {
+  --btn-bg: var(--c-blue);
+  --btn-fg: var(--c-white);
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.7em;
+  padding: 1.15em 2em;
+  border-radius: var(--radius);
+  background: var(--btn-bg);
+  color: var(--btn-fg);
+  font-size: 0.95rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  line-height: 1;
+  overflow: hidden;
+  isolation: isolate;
+  transition: color 0.35s var(--ease-out), transform 0.35s var(--ease-out),
+    box-shadow 0.35s var(--ease-out);
+  will-change: transform;
+}
+
+.btn .btn__label,
+.btn svg {
+  position: relative;
+  z-index: 2;
+}
+
+.btn::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: var(--c-lime);
+  transform: translateY(102%);
+  transition: transform 0.45s var(--ease-out);
+}
+
+.btn:hover {
+  color: var(--c-ink);
+}
+
+.btn:hover::before {
+  transform: translateY(0);
+}
+
+.btn:active {
+  transform: scale(0.97);
+}
+
+.btn--blue {
+  --btn-bg: var(--c-blue);
+  --btn-fg: var(--c-white);
+}
+
+.btn--lime {
+  --btn-bg: var(--c-lime);
+  --btn-fg: var(--c-blue-deep);
+}
+
+.btn--lime::before {
+  background: var(--c-blue);
+}
+
+.btn--lime:hover {
+  color: var(--c-white);
+}
+
+.btn--block {
+  width: 100%;
+}
+
+.btn--square {
+  width: 58px;
+  height: 58px;
+  padding: 0;
+  border: 1.5px solid var(--c-blue);
+  border-radius: var(--radius);
+  color: var(--c-blue);
+  background: transparent;
+  overflow: visible;
+}
+
+.btn--square::before {
+  display: none;
+}
+
+.btn--square:hover {
+  background: var(--c-blue);
+  color: var(--c-white);
+}
+
+.btn--square svg {
+  transition: transform 0.35s var(--ease-out);
+}
+
+.btn--square:hover svg {
+  transform: translate(2px, -2px);
+}
+
+/* text link with arrow + rolling hover text */
+.text-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55em;
+  color: var(--c-blue);
+  font-size: 1.05rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  position: relative;
+}
+
+.text-link svg {
+  transition: transform 0.35s var(--ease-out);
+}
+
+.text-link:hover svg {
+  transform: translate(3px, -3px);
+}
+
+[data-hover-anim] [data-hover-text] {
+  display: inline-block;
+}
+
+/* per-character rollover built by text-effects.js */
+.roll-char {
+  position: relative;
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: bottom;
+}
+
+.roll-char__sizer {
+  visibility: hidden;
+  display: inline-block;
+  white-space: pre;
+}
+
+.roll-char__track {
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: flex;
+  flex-direction: column;
+  will-change: transform;
+}
+
+.roll-char__track > span {
+  display: block;
+  line-height: inherit;
+  white-space: pre;
+}
+
+/* ---------- forms ---------- */
+
+.field {
+  display: block;
+  position: relative;
+}
+
+.field__label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.field input,
+.field textarea,
+.field select {
+  width: 100%;
+  padding: 1em 1.15em;
+  background: transparent;
+  border: 1.5px solid var(--c-line);
+  border-radius: var(--radius);
+  font-size: 1rem;
+  transition: border-color 0.25s ease, background 0.25s ease;
+  appearance: none;
+}
+
+.field textarea {
+  resize: vertical;
+  min-height: 110px;
+}
+
+.field input::placeholder,
+.field textarea::placeholder {
+  color: var(--c-dim);
+}
+
+.field input:focus,
+.field textarea:focus,
+.field select:focus {
+  outline: none;
+  border-color: var(--c-blue);
+  background: rgba(3, 63, 237, 0.04);
+}
+
+.form-note {
+  min-height: 1.4em;
+  font-size: 0.92rem;
+  font-weight: 500;
+  color: var(--c-blue-deep);
+  transition: opacity 0.3s ease;
+}
+
+.form-note.is-error {
+  color: #d2202f;
+}
+
+.form-note.is-success {
+  color: #1a7f37;
+}
+
+/* dark section form variant */
+.archive-form--on-dark .field input,
+.archive-form--on-dark .field textarea {
+  border-color: rgba(190, 253, 102, 0.55);
+  color: var(--c-white);
+}
+
+.archive-form--on-dark .field input::placeholder {
+  color: rgba(255, 255, 255, 0.55);
+}
+
+.archive-form--on-dark .field input:focus {
+  border-color: var(--c-lime);
+  background: rgba(190, 253, 102, 0.08);
+}
+
+/* ---------- scroll reveal defaults (JS animates these) ---------- */
+
+[data-reveal] {
+  will-change: transform, opacity;
+}
+
+.js [data-reveal]:not(.is-revealed) {
+  opacity: 0;
+}
+
+/* reduced motion: show everything, kill transitions */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  [data-reveal],
+  .line-animate,
+  .hero-line__inner {
+    opacity: 1 !important;
+    transform: none !important;
+    clip-path: none !important;
+  }
+}
